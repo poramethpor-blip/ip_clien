@@ -1,23 +1,116 @@
-<div class="login-container">
-  <mat-card class="login-card">
-    <mat-card-title>Login</mat-card-title>
+   <div class="login-container">
 
-    <mat-card-content>
-      <form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-card appearance="outlined" class="login-card">
+
+    <!-- ===== Title (ตามสไลด์) ===== -->
+    <h3>
+      @if (mode === 'login') { Login }
+      @if (mode !== 'login') { Register }
+    </h3>
+
+    <!-- ===== Form อยู่ใน Card ===== -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      autocomplete="off"
+    >
+
+      <!-- Username -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="username"
+          formControlName="username"
+          (input)="updateErrorMessage('username')"
+        />
+
+        @if (form.controls['username'].invalid) {
+          <mat-error>{{ errorMessage.username() }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="password"
+          formControlName="password"
+          (input)="updateErrorMessage('password')"
+        />
+
+        @if (form.controls['password'].invalid) {
+          <mat-error>{{ errorMessage.password() }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- ===== Register only ===== -->
+      @if (mode === 'register') {
+
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Email</mat-label>
-          <input matInput formControlName="email" />
+          <mat-label>Confirm Password</mat-label>
+          <input
+            matInput
+            type="password"
+            placeholder="confirm password"
+            formControlName="confirm_password"
+            (input)="updateErrorMessage('confirm_password')"
+          />
+
+          @if (form.controls['confirm_password'].invalid) {
+            <mat-error>{{ errorMessage.confirm_password() }}</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Password</mat-label>
-          <input matInput type="password" formControlName="password" />
-        </mat-form-field>
+          <mat-label>Display Name</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="display name"
+            formControlName="display_name"
+            (input)="updateErrorMessage('display_name')"
+          />
 
-        <button mat-raised-button color="primary" class="full-width">
-          Login
-        </button>
-      </form>
-    </mat-card-content>
+          @if (form.controls['display_name'].invalid) {
+            <mat-error>{{ errorMessage.display_name() }}</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <!-- Submit -->
+      <button
+        mat-raised-button
+        type="submit"
+        class="blue full-width"
+        [disabled]="!form.valid"
+      >
+        @if (mode === 'login') { LOGIN }
+        @if (mode !== 'login') { GET START }
+      </button>
+
+    </form>
+
   </mat-card>
+
+  <!-- ===== Spacer & Toggle (อยู่นอก Card ตามสไลด์) ===== -->
+  <div class="login-spacer">or</div>
+
+  @if (mode === 'login') {
+    <div class="toggle">
+      New to MyApp?
+      <span (click)="toggleMode()">Sign Up</span>
+    </div>
+  }
+
+  @if (mode !== 'login') {
+    <div class="toggle">
+      Already have an account?
+      <span (click)="toggleMode()">Log in</span>
+    </div>
+  }
+
 </div>
